@@ -1,0 +1,26 @@
+FEDERATED HEART DISEASE PROJECT — STAGE 1 NOTES & LEARNINGS
+==========================================================
+
+1. DATASET & MODEL CONFIGURATION
+- Dataset: FLamby `FedHeartDisease` (4 centers: center=0 to 3; pooled=True for centralized baseline).
+- Input features: Configured with `input_dim=13` (matching the 13 features produced by FLamby's `FedHeartDisease` loader).
+- Batch size: Kept `batch_size=16` in DataLoaders (16 patients per mini-batch; 16x13 input tensor multiplies with 13x1 model weights).
+- Model: PyTorch Logistic Regression (`HeartDiseaseLogReg`) initialized with random weights and evaluated using ROC-AUC, Recall (Sensitivity), and F1-Score.
+
+2. ENVIRONMENT, .VENV & GIT / GITHUB WORKFLOW
+- Virtual environment (`.venv`): Created locally on each machine and ignored by Git (`.gitignore`). Do NOT push `.venv` to GitHub because local paths, OS-specific binaries, and machine-specific edits belong to your local machine.
+- Collaborating with teammates: Push code files (`model.py`, `hospitals/*.py`, `requirements.txt`, etc.) to GitHub. Each teammate creates their own `.venv` and installs dependencies via `pip install -r requirements.txt`.
+
+3. SETUP QUIRKS, TERMS & FIXES
+- Dataset download & terms: Agreed to the dataset terms when prompted during FLamby's `FedHeartDisease` download script (`download.py` -> `./data/heart_disease`), using the updated source/download flow in FLamby.
+- macOS SSL certificate error: Fixed `[SSL: CERTIFICATE_VERIFY_FAILED]` during `urllib`/FLamby download by running macOS Python's certificate installer (`"/Applications/Python 3.12/Install Certificates.command"`) or bypassing SSL verification during download.
+- NumPy 2.x vs. FLamby `np.NaN`: FLamby's `dataset.py` (around line 90) originally referenced `np.NaN`, which was removed in NumPy 2.0. Replaced `np.NaN` with `np.nan` in the local `.venv` copy of `flamby/datasets/fed_heart_disease/dataset.py` so we could stay compatible with our NumPy 2.x / pandas 3.x environment without downgrading NumPy. (Teammates will need to apply this same local `.venv` patch unless FLamby updates it upstream.)
+- Non-writable NumPy array warning: PyTorch logs a `UserWarning` when converting a read-only NumPy array in FLamby's `dataset.py` (`torch.from_numpy`). It did not block training or break results; can be filtered with `warnings.filterwarnings("ignore", category=UserWarning)` if cleaner logs are desired.
+
+4. HOSPITAL 1 (CLEVELAND, center=0) RESULTS
+Splits: 199 train patients, 104 test patients.
+
+Stage                  | ROC-AUC | Recall | F1-Score
+-----------------------|---------|--------|---------
+Before training (Init) | 0.6469  | 0.6875 | 0.6226
+After training         | 0.8434  | 0.7083 | 0.7158

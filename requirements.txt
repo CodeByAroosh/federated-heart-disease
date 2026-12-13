@@ -1,7 +1,9 @@
 # run pip install -r requirements.txt to download these necessary libraries
 torch
 flwr[simulation]
-flamby
 scikit-learn
-numpy
+numpy>=2.0
 pandas
+wget
+pyyaml
+git+https://github.com/owkin/FLamby.git 
