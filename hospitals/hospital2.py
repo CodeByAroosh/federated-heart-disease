@@ -19,6 +19,14 @@ def main():
 
     print(f"Hospital 2 -> Train patients: {len(train_dataset)}, Test patients: {len(test_dataset)}")
 
+    # 1. Load Hospital 1 (center=0 -> Cleveland dataset in FLamby)
+    # FLamby automatically downloads and preprocesses the 16 features the first time you run this
+    print("Loading Hospital 1 (Cleveland) data from FLamby...")
+    train_dataset = FedHeartDisease(center=0, train=True, pooled=False)
+    test_dataset = FedHeartDisease(center=0, train=False, pooled=False)
+
+    print(f"Hospital 1 -> Train patients: {len(train_dataset)}, Test patients: {len(test_dataset)}")
+
     # Wrap datasets in PyTorch DataLoaders so we can feed batches into our model
     train_loader = DataLoader(train_dataset, batch_size=16, shuffle=True)
     test_loader = DataLoader(test_dataset, batch_size=16, shuffle=False)
