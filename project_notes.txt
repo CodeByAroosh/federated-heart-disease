@@ -24,3 +24,11 @@ Stage                  | ROC-AUC | Recall | F1-Score
 -----------------------|---------|--------|---------
 Before training (Init) | 0.6469  | 0.6875 | 0.6226
 After training         | 0.8434  | 0.7083 | 0.7158
+
+5. HOSPITAL 2 (Hungary, center=1) RESULTS
+Splits: 172 train patients, 89 Test patients
+
+Stage                  | ROC-AUC | Recall | F1-Score
+-----------------------|---------|--------|---------
+Before training (Init) | 0.6591  | 0.8182 | 0.5806
+After training         | 0.8609  | 0.7273 | 0.6857
