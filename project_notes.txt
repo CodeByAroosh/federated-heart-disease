@@ -32,3 +32,59 @@ Stage                  | ROC-AUC | Recall | F1-Score
 -----------------------|---------|--------|---------
 Before training (Init) | 0.6591  | 0.8182 | 0.5806
 After training         | 0.8609  | 0.7273 | 0.6857
+
+6. HOSPITAL 3 (Switzerland, center=2) RESULTS
+Splits: 30 train patients, 16 Test patients
+
+Stage                  | ROC-AUC | Recall | F1-Score
+-----------------------|---------|--------|---------
+Before training (Init) | 0.9333  | 0.5333 | 0.6957
+After training         | 0.9333  | 0.8000 | 0.8889
+
+7. HOSPITAL 4 (VA, center=3) RESULTS
+Splits: 85 train patients, 45 Test patients
+
+Stage                  | ROC-AUC | Recall | F1-Score
+-----------------------|---------|--------|---------
+Before training (Init) | 0.5886  | 0.6000 | 0.6885
+After training         | 0.6457  | 0.8571 | 0.8451
+
+8. Total training samples: 486
+Total testing samples: 254
+
+Centralized model created successfully.
+
+Starting centralized training...
+Epoch [10/100] Loss: 0.5050
+Epoch [20/100] Loss: 0.4419
+Epoch [30/100] Loss: 0.4379
+Epoch [40/100] Loss: 0.4132
+Epoch [50/100] Loss: 0.4242
+Epoch [60/100] Loss: 0.4243
+Epoch [70/100] Loss: 0.4097
+Epoch [80/100] Loss: 0.4097
+Epoch [90/100] Loss: 0.4151
+Epoch [100/100] Loss: 0.4188
+
+Evaluating centralized model...
+
+================================
+CENTRALIZED AI RESULTS
+================================
+Accuracy  : 0.8031
+Precision : 0.8092
+Recall    : 0.8092
+F1 Score  : 0.8092
+ROC-AUC   : 0.8815
+
+Confusion Matrix:
+[[ 98  25]
+ [ 25 106]]
+
+Model saved successfully.
+Results saved successfully.
+
+CENTRALIZED TRAINING COMPLETED!
+
+9. NOTE: hospital1.py and hospital2.py have the same code(aroosh's initial code for hospital1) and, 
+    hospital3.py and hospital4.py have the same code (aarush's code). Just mentioning this for reference.
