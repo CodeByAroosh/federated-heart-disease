@@ -67,6 +67,48 @@ test_dataset = FedHeartDisease(
 print("Total training samples:", len(train_dataset))
 print("Total testing samples:", len(test_dataset))
 
+def validate_dataset(dataset, name):
+    """Fail early with a clear message when a dataset cannot be used safely."""
+    if len(dataset) == 0:
+        raise ValueError(f"{name} dataset is empty; cannot train or evaluate the model.")
+
+    observed_labels = set()
+
+    for index in range(len(dataset)):
+        features, label = dataset[index]
+        features = torch.as_tensor(features)
+        label = torch.as_tensor(label)
+
+        if features.shape != (13,):
+            raise ValueError(
+                f"{name} sample {index} has feature shape {tuple(features.shape)}; expected (13,)."
+            )
+        if not torch.isfinite(features).all():
+            raise ValueError(f"{name} sample {index} contains NaN or infinite feature values.")
+
+        label = label.reshape(-1)
+        if label.numel() != 1:
+            raise ValueError(
+                f"{name} sample {index} has {label.numel()} labels; expected exactly one binary label."
+            )
+        if not torch.isfinite(label).all():
+            raise ValueError(f"{name} sample {index} has a non-finite label.")
+
+        value = float(label.item())
+        if value not in (0.0, 1.0):
+            raise ValueError(
+                f"{name} sample {index} has label {value}; labels must be 0 or 1."
+            )
+        observed_labels.add(int(value))
+
+    if observed_labels != {0, 1}:
+        raise ValueError(
+            f"{name} dataset must contain both classes 0 and 1; found {sorted(observed_labels)}."
+        )
+
+
+validate_dataset(train_dataset, "Training")
+validate_dataset(test_dataset, "Testing")
 # DataLoaders
 train_loader = DataLoader(
     train_dataset,
