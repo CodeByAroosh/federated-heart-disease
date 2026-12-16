@@ -1,0 +1,43 @@
+[project]
+name = "federated-heart-disease"
+version = "0.1.0"
+description = "Federated Heart Disease Prediction with Flower and FLamby"
+requires-python = ">=3.11"
+
+[tool.flwr.app]
+publisher = "heart-disease-team"
+
+[tool.flwr.app.components]
+serverapp = "federated:server_app"
+clientapp = "federated:client_app"
+
+[tool.flwr.app.config]
+num-server-rounds = 10
+local-epochs = 15
+learning-rate = 0.01
+proximal-mu = 0.1
+batch-size = 16
+
+
+#######################################################################
+# CONFIGURATION MIGRATION NOTICE:
+#
+# What was previously called "federation config" for SuperLink
+# connections in pyproject.toml has been renamed and moved.
+#
+# These settings are now **SuperLink connection configuration**
+# and are defined in the Flower configuration file.
+#
+# The entries below are commented out intentionally and are kept
+# only as a migration reference.
+#
+# Docs: https://flower.ai/docs/framework/ref-flower-configuration.html
+#######################################################################
+
+# [tool.flwr.federations]
+# default = "local-simulation"
+
+# [tool.flwr.federations.local-simulation]
+# options.num-supernodes = 4
+# options.backend.client-resources.num-cpus = 1
+# options.backend.client-resources.num-gpus = 0.0

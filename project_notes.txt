@@ -88,3 +88,45 @@ CENTRALIZED TRAINING COMPLETED!
 
 9. NOTE: hospital1.py and hospital2.py have the same code(aroosh's initial code for hospital1) and, 
     hospital3.py and hospital4.py have the same code (aarush's code). Just mentioning this for reference.
+
+================================================================================
+STAGE 1 FEDERATED LEARNING (FEDPROX) MILESTONE NOTES
+================================================================================
+
+1. Environment & macOS Path / Compatibility Fixes
+   - Replaced spaces in parent directory path (`Coding Folder` -> `Coding_Folder`)
+     and rebuilt `.venv` so Flower/Ray simulation workers spawn cleanly on macOS.
+   - Patched NumPy 2.x compatibility issue in FLamby's `fed_heart_disease/dataset.py`
+     (`np.NaN` -> `np.nan`) and generated FLamby's dataset config via `download.py`.
+   - Verified no extra packages beyond `requirements.txt` were required because
+     `flwr[simulation]` already includes Ray and Flower's simulation runtime.
+
+2. Architecture & Migration to Modern Flower CLI (`flwr run .`)
+   - Replaced deprecated `flwr.simulation.run_simulation()` with `pyproject.toml`
+     configuration (`ServerApp` + `ClientApp` with 4 local simulation supernodes).
+   - Configured FedProx (`num-server-rounds = 10`, `local-epochs = 15`,
+     `learning-rate = 0.01`, `proximal-mu = 0.1`, `batch-size = 16`).
+   - Added weighted metric aggregation (`fit_metrics_aggregation_fn` and
+     `evaluate_metrics_aggregation_fn`) and suppressed FLamby's non-writable NumPy
+     array UserWarning for clean terminal logs.
+
+3. How FedProx Training & Weight Aggregation Work
+   - Local Epochs (15 per round): Each hospital trains independently on its own
+     local patient records while FedProx's proximal penalty keeps local weights
+     from drifting too far from the shared global weights.
+   - Server Rounds (10 total): After every 15 local epochs, all 4 hospitals send
+     their updated `13 + 1` parameters (13 feature coefficients + 1 bias) to the
+     server, which averages them into 1 unified global model and broadcasts it
+     back to all 4 hospitals for the next round (150 total local epochs).
+
+4. Evaluation Metrics & Saved Outputs
+   - Expanded `evaluate_model()` in `model.py` to compute all 5 metrics:
+     Accuracy, Precision, Recall, F1-Score, and ROC-AUC.
+   - Verified final FedProx global model achieves `0.8668` ROC-AUC, `0.7405`
+     Recall, and `0.7854` F1-Score on the pooled test set across all 4 hospitals.
+   - Automated artifact saving at Round 10:
+     * Model weights checkpoint: `models/fedprox_global_model.pt`
+     * Weights (per-hospital & accumulated `13 + 1`) + metrics: `results/fedprox_results.json`
+
+5. Run Command
+   - Activate `.venv` and run: `flwr run . --stream`

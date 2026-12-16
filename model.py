@@ -1,8 +1,13 @@
 import torch
 import torch.nn as nn
 import numpy as np
-from sklearn.metrics import roc_auc_score, recall_score, f1_score
-
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    roc_auc_score,
+    recall_score,
+    f1_score,
+)
 
 class HeartDiseaseLogReg(nn.Module):
     """
@@ -29,9 +34,13 @@ def train_local(
     epochs: int = 10,
     lr: float = 0.01,
     device: str = "cpu",
+    mu: float = 0.0,
+    global_params: list | None = None,
 ) -> nn.Module:
     """
     Trains the model locally on a single hospital's dataset using Gradient Descent.
+    When `mu > 0` and `global_params` is provided, adds the FedProx proximal
+    regularization term: (mu / 2) * ||w - w_global||^2.
     """
     model.to(device)
     model.train()
@@ -40,16 +49,29 @@ def train_local(
     criterion = nn.BCEWithLogitsLoss()
     optimizer = torch.optim.SGD(model.parameters(), lr=lr)
 
+    # Keep a frozen copy of the global round weights on the right device for FedProx
+    frozen_global = None
+    if mu > 0.0 and global_params is not None:
+        frozen_global = [p.detach().clone().to(device) for p in global_params]
+
     for _ in range(epochs):
         for features, labels in train_loader:
             features = features.to(device).float()
             labels = labels.to(device).float().view(-1, 1)
 
-            optimizer.zero_grad()          # 1. Clear old gradients
-            logits = model(features)       # 2. Forward pass (make predictions)
+            optimizer.zero_grad()             # 1. Clear old gradients
+            logits = model(features)          # 2. Forward pass (make predictions)
             loss = criterion(logits, labels)  # 3. Calculate error
-            loss.backward()                # 4. Backpropagation (compute weight adjustments)
-            optimizer.step()               # 5. Update the 17 weights
+
+            # 4. Add FedProx proximal penalty if running federated training
+            if frozen_global is not None:
+                prox_term = 0.0
+                for local_w, global_w in zip(model.parameters(), frozen_global):
+                    prox_term = prox_term + torch.sum((local_w - global_w) ** 2)
+                loss = loss + (mu / 2.0) * prox_term
+
+            loss.backward()                   # 5. Backpropagation (compute weight adjustments)
+            optimizer.step()                  # 6. Update the 14 weights
 
     return model
 
@@ -60,7 +82,7 @@ def evaluate_model(
     device: str = "cpu",
 ) -> dict:
     """
-    Evaluates the model on test data and returns ROC-AUC, Recall, and F1-Score.
+    Evaluates the model on test data and returns Accuracy, Precision, Recall, F1-Score, and ROC-AUC.
     """
     model.to(device)
     model.eval()
@@ -79,23 +101,24 @@ def evaluate_model(
 
     all_probs = np.array(all_probs)
     all_labels = np.array(all_labels)
-
-    # Convert probabilities (>= 0.5 -> 1, < 0.5 -> 0) for Recall and F1
     preds = (all_probs >= 0.5).astype(int)
 
-    # Handle edge case where a tiny hospital test split only has one class
     try:
         auc = roc_auc_score(all_labels, all_probs)
     except ValueError:
         auc = float("nan")
 
+    accuracy = accuracy_score(all_labels, preds)
+    precision = precision_score(all_labels, preds, zero_division=0)
     recall = recall_score(all_labels, preds, zero_division=0)
     f1 = f1_score(all_labels, preds, zero_division=0)
 
     return {
-        "roc_auc": round(float(auc), 4),
+        "accuracy": round(float(accuracy), 4),
+        "precision": round(float(precision), 4),
         "recall": round(float(recall), 4),
         "f1": round(float(f1), 4),
+        "roc_auc": round(float(auc), 4),
     }
 
 
