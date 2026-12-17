@@ -7,3 +7,4 @@ pandas
 wget
 pyyaml
 git+https://github.com/owkin/FLamby.git 
+streamlit
