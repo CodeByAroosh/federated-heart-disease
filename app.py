@@ -1,22 +1,24 @@
 """Demo dashboard for the Federated Heart-Disease project (HC-07).
 
-Put this file in the project root (next to model.py and federated.py), then run:
-    pip install streamlit
+Put this file in the project root (next to model.py, federated.py and predict.py), then run:
     streamlit run app.py
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).parent
 RESULTS = ROOT / "results"
 MODELS = ROOT / "models"
+MODEL_FILE = MODELS / "fedprox_global_model.pt"
 sys.path.append(str(ROOT))
 
 # Same names federated.py uses, so the JSON keys match.
@@ -37,6 +39,9 @@ LOCAL_ONLY = {
 
 METRIC_NAMES = {"accuracy": "Accuracy", "precision": "Precision", "recall": "Recall",
                 "f1": "F1", "roc_auc": "ROC-AUC"}
+
+# Removes the colour codes that Flower prints, so the live log reads cleanly.
+ANSI = re.compile(r"(?:\x1b|\ufffd)\[[0-9;]*[A-Za-z]")
 
 st.set_page_config(page_title="Federated Heart-Disease Network", layout="wide")
 
@@ -69,18 +74,17 @@ def flwr_command():
 
 
 @st.cache_resource
-def load_model():
-    import torch
-    from model import HeartDiseaseLogReg
-    m = HeartDiseaseLogReg(input_dim=13, seed=42)
-    m.load_state_dict(torch.load(MODELS / "fedprox_global_model.pt", map_location="cpu"))
-    m.eval()
-    return m
+def get_model(model_mtime):
+    # model_mtime is only here so a retrained model file is reloaded.
+    from predict import load_trained_model
+    return load_trained_model()
 
 
 @st.cache_resource
-def load_test_set(center):
+def get_test_set(center):
     from flamby.datasets.fed_heart_disease import FedHeartDisease
+    if center is None:
+        return FedHeartDisease(train=False, pooled=True)
     return FedHeartDisease(center=center, train=False, pooled=False)
 
 
@@ -90,8 +94,8 @@ st.caption("HC-07 · Four simulated hospitals train one heart-disease model toge
 fed = load_json(RESULTS / "fedprox_results.json")
 cen = load_centralized()
 
-tab_idea, tab_run, tab_res, tab_w, tab_try, tab_sec = st.tabs(
-    ["1 · How it works", "2 · Run training", "3 · Results", "4 · What is shared", "5 · Try a patient", "6 · Security"]
+tab_idea, tab_run, tab_res, tab_w, tab_pred = st.tabs(
+    ["1 · How it works", "2 · Run training", "3 · Results", "4 · What is shared", "5 · Patient predictions"]
 )
 
 # ---------------------------------------------------------------- 1. how it works
@@ -105,6 +109,7 @@ with tab_idea:
         digraph G {
           rankdir=TB; bgcolor="transparent";
           node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12];
+          edge [color="#8A94A6", fontcolor="#8A94A6"];
           S [label="Central server\\nglobal model + FedProx", fillcolor="#1F3A5F", fontcolor="white"];
           H1 [label="Hospital 1\\nCleveland", fillcolor="#E6F4F1"];
           H2 [label="Hospital 2\\nHungary", fillcolor="#E6F4F1"];
@@ -172,69 +177,80 @@ with tab_w:
             rows["Global model"] = g["weights_13"] + [g["bias_1"]]
         df = pd.DataFrame(rows, index=[f"Feature {i}" for i in range(1, 14)] + ["Bias"]).round(4)
         st.dataframe(df)
-        st.caption("Each hospital's column = what it sent in the final round. The global model is their average.")
+        st.caption("Each hospital's column = what it sent in the final round. The global model is their average. "
+                   "This table updates whenever results/fedprox_results.json is regenerated.")
 
-# ---------------------------------------------------------------- 5. try a patient
-with tab_try:
-    st.write("Pick a real test patient from one hospital and see what the federated model predicts.")
+# ---------------------------------------------------------------- 5. patient predictions
+with tab_pred:
+    st.write("The federated model checks real test patients it never trained on. "
+             "A risk probability of 50% or more is flagged **At risk**.")
+    model = None
     try:
-        import torch
-
-        model = load_model()
-        h = st.selectbox("Hospital", range(4), format_func=lambda i: HOSPITALS[i])
-        ds = load_test_set(h)
-        idx = st.slider("Patient number in this hospital's test set", 0, len(ds) - 1, 0)
-        x, y = ds[idx]
-        with torch.no_grad():
-            p = torch.sigmoid(model(x.float().unsqueeze(0))).item()
-        c1, c2 = st.columns(2)
-        c1.metric("Predicted heart-disease risk", f"{p:.0%}")
-        c2.metric("Actual diagnosis", "Heart disease" if int(y) == 1 else "No heart disease")
-        st.progress(min(max(p, 0.0), 1.0))
+        from predict import predict_patient
+        model = get_model(MODEL_FILE.stat().st_mtime)
     except Exception as e:
-        st.warning(f"Needs models/fedprox_global_model.pt (run training first). Details: {e}")
+        st.warning(f"Could not load the trained model. Run training first (and make sure predict.py is in the project). Details: {e}")
 
-# ---------------------------------------------------------------- 6. security
-with tab_sec:
-    sec = load_json(RESULTS / "security_results.json")
-    if sec:
-        st.json(sec)
-    else:
-        st.info("Fill this in as the cyber security module is completed. Save its numbers to results/security_results.json.")
-        st.table(
-            pd.DataFrame(
-                {
-                    "Check": ["Encrypted channel (TLS)", "Privacy noise (differential privacy)",
-                              "Privacy attack test (membership inference)", "Bad or missing hospital"],
-                    "What to show": ["Connection works with certificates; plain connection refused",
-                                     "Epsilon value and accuracy at each noise level",
-                                     "Attack success rate before vs after protection (50% = guessing)",
-                                     "Accuracy with a faulty client, with and without robust aggregation"],
-                    "Status": ["To do"] * 4,
-                }
+    if model is not None:
+        try:
+            options = ["All hospitals (pooled)"] + HOSPITALS
+            choice = st.selectbox("Patients from", options)
+            center = None if choice == options[0] else options.index(choice) - 1
+            ds = get_test_set(center)
+            n = st.slider("How many patients", min(5, len(ds)), min(30, len(ds)), min(10, len(ds)))
+            spread = st.checkbox("Spread them evenly across the test set (instead of the first patients)", value=False)
+            idxs = np.linspace(0, len(ds) - 1, n).astype(int).tolist() if spread else list(range(n))
+
+            rows = []
+            for i in idxs:
+                x, y = ds[i]
+                res = predict_patient(model, x.tolist())
+                p = res["probability"]
+                actual = int(y.item())
+                rows.append({
+                    "Patient #": i,
+                    "Risk probability": round(p * 100, 1),
+                    "Prediction": "🔴 At risk" if p >= 0.5 else "🟢 Low risk",
+                    "Actual diagnosis": "Heart disease" if actual == 1 else "No heart disease",
+                    "Correct?": "✓" if res["prediction"] == actual else "✗",
+                })
+            out = pd.DataFrame(rows)
+
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Patients checked", len(out))
+            m2.metric("Flagged at risk", int(out["Prediction"].str.contains("At risk").sum()))
+            m3.metric("Correct in this sample", f"{int((out['Correct?'] == '✓').sum())}/{len(out)}")
+            st.dataframe(
+                out, hide_index=True,
+                column_config={"Risk probability": st.column_config.ProgressColumn(
+                    "Risk probability", min_value=0, max_value=100, format="%.1f%%")},
             )
-        )
+            st.caption("The model reads 13 preprocessed patient details per person. Scores on the whole test set are in tab 3.")
+        except Exception as e:
+            st.warning(f"Could not load the patient data. FLamby may be missing its dataset config. Details: {e}")
 
 # ---------------------------------------------------------------- 2. run training (last so the button can stream)
 with tab_run:
     st.write("Runs the real Flower simulation (`flwr run . --stream`) and shows its log live. "
-             "For the assessment, run it once beforehand so the Results tab is already filled.")
+             "It can take a few minutes. For the assessment, run it once beforehand so the other tabs are already filled.")
     if st.button("Start federated training (FedProx)", type="primary"):
         cmd = flwr_command()
         if cmd is None:
             st.error("Could not find the `flwr` command. Start Streamlit from the activated .venv.")
         else:
             box, lines = st.empty(), []
-            proc = subprocess.Popen(
-                cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                encoding="utf-8", errors="replace", bufsize=1,
-                env={**os.environ, "PYTHONIOENCODING": "utf-8"},
-            )
-            for line in proc.stdout:
-                lines.append(line.rstrip())
-                box.code("\n".join(lines[-25:]))
-            proc.wait()
+            with st.spinner("Training... the log below updates as rounds finish."):
+                proc = subprocess.Popen(
+                    cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                    encoding="utf-8", errors="replace", bufsize=1,
+                    env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"},
+                )
+                for line in proc.stdout:
+                    lines.append(ANSI.sub("", line.rstrip()))
+                    box.code("\n".join(lines[-30:]))
+                proc.wait()
             if proc.returncode == 0:
-                st.success("Training finished. Reload the page (press R) to refresh the other tabs.")
+                st.success("Training finished. Click the button below to refresh the other tabs.")
+                st.button("Refresh results")
             else:
-                st.error(f"Training exited with code {proc.returncode}. Check the log above.")
+                st.error(f"Training stopped with code {proc.returncode}. Read the last lines of the log above for the reason.")
