@@ -1,0 +1,13 @@
+{
+  "superlink_profile": "windows-tls",
+  "node_ids": {
+    "0": "<register and enter Flower node ID for Hospital 1>",
+    "1": "<register and enter Flower node ID for Hospital 2>",
+    "2": "<register and enter Flower node ID for Hospital 3>",
+    "3": "<register and enter Flower node ID for Hospital 4>",
+    "4": "<register and enter Flower node ID for Hospital 5>",
+    "5": "<register and enter Flower node ID for Hospital 6>",
+    "6": "<register and enter Flower node ID for Hospital 7>",
+    "7": "<register and enter Flower node ID for Hospital 8>"
+  }
+}
