@@ -130,3 +130,24 @@ STAGE 1 FEDERATED LEARNING (FEDPROX) MILESTONE NOTES
 
 5. Run Command
    - Activate `.venv` and run: `flwr run . --stream`
+
+
+## Stage 2 Prototype Updates — Architecture, Learnings & Usage
+
+### What It Is
+This update expands the Stage 1 FedProx federated heart-disease prototype (built with Flower + FLamby on `HeartDiseaseLogReg`, a 13-feature logistic regression model) into a two-stage training and inference pipeline. Instead of only training from scratch on static FLamby splits, the project can now pretrain a baseline global model on hospitals `0..3`, save/resume checkpoints, ingest new tabular hospital CSVs without breaking Ray workers, adapt onto post-pretraining hospital nodes (`4+`), and score unseen patients with `predict.py`.
+
+### Key Changes & Learnings
+1. **Checkpoint Resuming (`pyproject.toml`, `federated.py`)**: Added `resume-from-checkpoint` (default `false`) and `training-stage` (default `"pretrain"`). In `server_fn`, enabling resume loads `models/fedprox_global_model.pt` via `state_dict` so runs continue from learned weights instead of resetting to random initialization. Always back up baseline checkpoints before adapting so rollbacks are instant.
+2. **Custom CSV Ingestion (`load_hospital_data`)**: Anchored file paths to `PROJECT_ROOT` so Ray worker processes resolve data reliably regardless of working directory. CSVs use `ConcatDataset` with FLamby's base splits for centers `0..3` (when present) and act as the full dataset for centers `4+`. Schema must match FLamby: 13 standardized `float32` feature columns + 1 binary target (`0`/`1`).
+3. **Staged Hospital Routing & Dynamic Eval (`PRETRAIN_HOSPITAL_NAMES` / `NEW_HOSPITAL_NAMES`, `SaveWeightsFedProx`)**: Separates baseline pretraining (`0..3`) from adaptation (`4+`). `SaveWeightsFedProx` evaluates active hospitals dynamically and writes pooled/per-hospital metrics plus weights to `results/fedprox_results.json`, avoiding FLamby's hardcoded 4-center assumption.
+4. **Inference (`predict.py`)**: `HeartDiseaseLogReg.forward()` returns raw logits, so `predict.py` applies `torch.sigmoid()` for risk probabilities and supports both single-patient calls and batch checks against unseen data (verified at `8/10` / `80.0%` on a 10-patient pooled FLamby test slice, with borderline misses near `0.5`).
+5. **Windows / WSL2 Compatibility**: Native Windows can hit Ray `raylet.exe` access violations; teammates should run inside WSL2 (Ubuntu) using Linux paths (`~/...`) and set SuperNode counts via Flower CLI (Flower ≥ 1.32 defaults to 2 SuperNodes).
+
+### How to Use Everything
+- **1. Pretrain baseline (`0..3`) & back up**: Configure 4 SuperNodes, run Stage 1 (`pretrain` + fresh weights), and snapshot the checkpoint/metrics so adaptation runs don't overwrite your baseline.
+  ```bash
+  flwr federation simulation-config --num-supernodes 4
+  flwr run . --stream
+  cp models/fedprox_global_model.pt models/fedprox_pretrained_4h.pt
+  cp results/fedprox_results.json results/pretrain_results.json

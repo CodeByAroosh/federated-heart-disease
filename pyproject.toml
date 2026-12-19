@@ -17,6 +17,8 @@ local-epochs = 15
 learning-rate = 0.01
 proximal-mu = 0.1
 batch-size = 16
+resume-from-checkpoint = false
+training-stage = "pretrain"
 
 
 #######################################################################
