@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local Flower security material and incident records; never commit private keys or alerts.
+certificates/
+keys/
+security/incidents/
+security/quarantine_audit.jsonl
