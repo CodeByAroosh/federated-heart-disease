@@ -57,7 +57,7 @@ RESULTS_PATH = os.path.join(PROJECT_ROOT, "results", "fedprox_results.json")
 # Set FED_HEART_DISEASE_DATA_DIR if FLamby data lives somewhere else.
 FLAMBY_DATA_DIR = os.environ.get(
     "FED_HEART_DISEASE_DATA_DIR",
-    r"C:\Users\aarus\.codex\federated-heart-disease\data\fed_heart_disease",
+    os.path.join(PROJECT_ROOT, "data", "fed_heart_disease"),
 )
 
 
