@@ -1,0 +1,81 @@
+hospital,model,metric,difference_from_recorded_logistic
+Cleveland,XGBoost,roc_auc,-0.0127
+Cleveland,XGBoost,recall,-0.0208
+Cleveland,XGBoost,f1,0.0175
+Cleveland,XGBoost,accuracy,0.0288
+Cleveland,XGBoost,precision,0.0623
+Cleveland,CatBoost,roc_auc,-0.0071
+Cleveland,CatBoost,recall,-0.0208
+Cleveland,CatBoost,f1,0.0175
+Cleveland,CatBoost,accuracy,0.0288
+Cleveland,CatBoost,precision,0.0623
+Cleveland,Random Forest,roc_auc,0.003
+Cleveland,Random Forest,recall,0.0
+Cleveland,Random Forest,f1,0.0154
+Cleveland,Random Forest,accuracy,0.0192
+Cleveland,Random Forest,precision,0.0322
+Cleveland,SVM,roc_auc,-0.0227
+Cleveland,SVM,recall,0.0
+Cleveland,SVM,f1,0.0154
+Cleveland,SVM,accuracy,0.0192
+Cleveland,SVM,precision,0.0322
+Hungary,XGBoost,roc_auc,-0.0308
+Hungary,XGBoost,recall,-0.0909
+Hungary,XGBoost,f1,-0.0395
+Hungary,XGBoost,accuracy,-0.0112
+Hungary,XGBoost,precision,0.0076
+Hungary,CatBoost,roc_auc,-0.0454
+Hungary,CatBoost,recall,-0.0
+Hungary,CatBoost,f1,0.01
+Hungary,CatBoost,accuracy,0.0112
+Hungary,CatBoost,precision,0.018
+Hungary,Random Forest,roc_auc,-0.0135
+Hungary,Random Forest,recall,-0.0909
+Hungary,Random Forest,f1,0.0028
+Hungary,Random Forest,accuracy,0.0337
+Hungary,Random Forest,precision,0.1014
+Hungary,SVM,roc_auc,-0.0173
+Hungary,SVM,recall,-0.0909
+Hungary,SVM,f1,-0.0083
+Hungary,SVM,accuracy,0.0225
+Hungary,SVM,precision,0.0755
+Switzerland,XGBoost,roc_auc,-0.4333
+Switzerland,XGBoost,recall,0.2
+Switzerland,XGBoost,f1,0.0788
+Switzerland,XGBoost,accuracy,0.125
+Switzerland,XGBoost,precision,-0.0625
+Switzerland,CatBoost,roc_auc,
+Switzerland,CatBoost,recall,
+Switzerland,CatBoost,f1,
+Switzerland,CatBoost,accuracy,
+Switzerland,CatBoost,precision,
+Switzerland,Random Forest,roc_auc,
+Switzerland,Random Forest,recall,
+Switzerland,Random Forest,f1,
+Switzerland,Random Forest,accuracy,
+Switzerland,Random Forest,precision,
+Switzerland,SVM,roc_auc,
+Switzerland,SVM,recall,
+Switzerland,SVM,f1,
+Switzerland,SVM,accuracy,
+Switzerland,SVM,precision,
+VA,XGBoost,roc_auc,-0.2057
+VA,XGBoost,recall,0.0286
+VA,XGBoost,f1,-0.0293
+VA,XGBoost,accuracy,-0.0667
+VA,XGBoost,precision,-0.0772
+VA,CatBoost,roc_auc,-0.1828
+VA,CatBoost,recall,0.0
+VA,CatBoost,f1,-0.0343
+VA,CatBoost,accuracy,-0.0667
+VA,CatBoost,precision,-0.0641
+VA,Random Forest,roc_auc,-0.1486
+VA,Random Forest,recall,0.0858
+VA,Random Forest,f1,0.0011
+VA,Random Forest,accuracy,-0.0222
+VA,Random Forest,precision,-0.0659
+VA,SVM,roc_auc,0.0572
+VA,SVM,recall,0.1429
+VA,SVM,f1,0.0299
+VA,SVM,accuracy,0.0222
+VA,SVM,precision,-0.0556

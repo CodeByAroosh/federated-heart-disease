@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360">
+<rect width="660" height="360" fill="white"/>
+<text x="20" y="28" font-size="19">ROC_AUC by hospital</text>
+<text x="20" y="48" font-size="12" fill="#376aa0">Blue: recorded logistic</text>
+<text x="210" y="48" font-size="12" fill="#d47725">Orange: XGBoost</text>
+<text x="15" y="90" font-size="14">Cleveland</text>
+<rect x="130" y="70" width="371.1" height="19" fill="#376aa0"/>
+<text x="506.1" y="85" font-size="12">0.8434</text>
+<rect x="130" y="95" width="365.5" height="19" fill="#d47725"/>
+<text x="500.5" y="110" font-size="12">0.8307</text>
+<text x="15" y="160" font-size="14">Hungary</text>
+<rect x="130" y="140" width="378.8" height="19" fill="#376aa0"/>
+<text x="513.8" y="155" font-size="12">0.8609</text>
+<rect x="130" y="165" width="365.2" height="19" fill="#d47725"/>
+<text x="500.2" y="180" font-size="12">0.8301</text>
+<text x="15" y="230" font-size="14">Switzerland</text>
+<rect x="130" y="210" width="410.7" height="19" fill="#376aa0"/>
+<text x="545.7" y="225" font-size="12">0.9333</text>
+<rect x="130" y="235" width="220.0" height="19" fill="#d47725"/>
+<text x="355.0" y="250" font-size="12">0.5000</text>
+<text x="15" y="300" font-size="14">VA</text>
+<rect x="130" y="280" width="284.1" height="19" fill="#376aa0"/>
+<text x="419.1" y="295" font-size="12">0.6457</text>
+<rect x="130" y="305" width="193.6" height="19" fill="#d47725"/>
+<text x="328.6" y="320" font-size="12">0.4400</text>
+</svg>

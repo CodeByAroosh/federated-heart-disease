@@ -1,0 +1,4 @@
+.venv/
+.venv_tabpfn/
+__pycache__/
+model_cache/

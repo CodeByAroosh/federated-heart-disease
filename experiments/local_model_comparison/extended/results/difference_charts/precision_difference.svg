@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="425" viewBox="0 0 850 425">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#172033">
+<text x="22" y="32" font-size="23" font-weight="bold">Precision difference vs Logistic Regression</text>
+<text x="22" y="55" font-size="14">Percentage points (model score minus Logistic Regression)</text>
+<text x="284" y="91" text-anchor="middle" font-size="14" font-weight="bold">XGBoost</text>
+<text x="439" y="91" text-anchor="middle" font-size="14" font-weight="bold">CatBoost</text>
+<text x="594" y="91" text-anchor="middle" font-size="14" font-weight="bold">Random Forest</text>
+<text x="749" y="91" text-anchor="middle" font-size="14" font-weight="bold">SVM</text>
+<text x="22" y="132" font-size="15" font-weight="bold">Cleveland</text>
+<rect x="210" y="103" width="148" height="46" rx="4" fill="#6eac9b"/>
+<text x="284" y="132" text-anchor="middle" font-size="16" fill="#172033">+6.2</text>
+<rect x="365" y="103" width="148" height="46" rx="4" fill="#6eac9b"/>
+<text x="439" y="132" text-anchor="middle" font-size="16" fill="#172033">+6.2</text>
+<rect x="520" y="103" width="148" height="46" rx="4" fill="#b1d2ca"/>
+<text x="594" y="132" text-anchor="middle" font-size="16" fill="#172033">+3.2</text>
+<rect x="675" y="103" width="148" height="46" rx="4" fill="#b1d2ca"/>
+<text x="749" y="132" text-anchor="middle" font-size="16" fill="#172033">+3.2</text>
+<text x="22" y="184" font-size="15" font-weight="bold">Hungary</text>
+<rect x="210" y="155" width="148" height="46" rx="4" fill="#e7f0f0"/>
+<text x="284" y="184" text-anchor="middle" font-size="16" fill="#172033">+0.8</text>
+<rect x="365" y="155" width="148" height="46" rx="4" fill="#d0e3e0"/>
+<text x="439" y="184" text-anchor="middle" font-size="16" fill="#172033">+1.8</text>
+<rect x="520" y="155" width="148" height="46" rx="4" fill="#177b5e"/>
+<text x="594" y="184" text-anchor="middle" font-size="16" fill="#ffffff">+10.1</text>
+<rect x="675" y="155" width="148" height="46" rx="4" fill="#519b86"/>
+<text x="749" y="184" text-anchor="middle" font-size="16" fill="#ffffff">+7.5</text>
+<text x="22" y="236" font-size="15" font-weight="bold">Switzerland</text>
+<rect x="210" y="207" width="148" height="46" rx="4" fill="#ce8383"/>
+<text x="284" y="236" text-anchor="middle" font-size="16" fill="#172033">-6.2</text>
+<rect x="365" y="207" width="148" height="46" rx="4" fill="#e5e7eb"/>
+<text x="439" y="236" text-anchor="middle" font-size="16" fill="#172033">N/A</text>
+<rect x="520" y="207" width="148" height="46" rx="4" fill="#e5e7eb"/>
+<text x="594" y="236" text-anchor="middle" font-size="16" fill="#172033">N/A</text>
+<rect x="675" y="207" width="148" height="46" rx="4" fill="#e5e7eb"/>
+<text x="749" y="236" text-anchor="middle" font-size="16" fill="#172033">N/A</text>
+<text x="22" y="288" font-size="15" font-weight="bold">VA</text>
+<rect x="210" y="259" width="148" height="46" rx="4" fill="#c56667"/>
+<text x="284" y="288" text-anchor="middle" font-size="16" fill="#ffffff">-7.7</text>
+<rect x="365" y="259" width="148" height="46" rx="4" fill="#cd7f80"/>
+<text x="439" y="288" text-anchor="middle" font-size="16" fill="#172033">-6.4</text>
+<rect x="520" y="259" width="148" height="46" rx="4" fill="#cc7c7d"/>
+<text x="594" y="288" text-anchor="middle" font-size="16" fill="#172033">-6.6</text>
+<rect x="675" y="259" width="148" height="46" rx="4" fill="#d39091"/>
+<text x="749" y="288" text-anchor="middle" font-size="16" fill="#172033">-5.6</text>
+<text x="22" y="341" font-size="13">Color scale for this metric</text>
+<rect x="210.0" y="327" width="4.8" height="15" fill="#b43737"/>
+<rect x="214.6" y="327" width="4.8" height="15" fill="#b53b3b"/>
+<rect x="219.2" y="327" width="4.8" height="15" fill="#b73f3f"/>
+<rect x="223.8" y="327" width="4.8" height="15" fill="#b84343"/>
+<rect x="228.4" y="327" width="4.8" height="15" fill="#b94747"/>
+<rect x="233.0" y="327" width="4.8" height="15" fill="#bb4a4b"/>
+<rect x="237.6" y="327" width="4.8" height="15" fill="#bc4e4f"/>
+<rect x="242.2" y="327" width="4.8" height="15" fill="#be5253"/>
+<rect x="246.8" y="327" width="4.8" height="15" fill="#bf5657"/>
+<rect x="251.4" y="327" width="4.8" height="15" fill="#c05a5a"/>
+<rect x="256.0" y="327" width="4.8" height="15" fill="#c25e5e"/>
+<rect x="260.6" y="327" width="4.8" height="15" fill="#c36262"/>
+<rect x="265.2" y="327" width="4.8" height="15" fill="#c46666"/>
+<rect x="269.8" y="327" width="4.8" height="15" fill="#c66a6a"/>
+<rect x="274.4" y="327" width="4.8" height="15" fill="#c76e6e"/>
+<rect x="279.0" y="327" width="4.8" height="15" fill="#c87272"/>
+<rect x="283.6" y="327" width="4.8" height="15" fill="#ca7576"/>
+<rect x="288.2" y="327" width="4.8" height="15" fill="#cb797a"/>
+<rect x="292.8" y="327" width="4.8" height="15" fill="#cc7d7e"/>
+<rect x="297.4" y="327" width="4.8" height="15" fill="#ce8182"/>
+<rect x="302.0" y="327" width="4.8" height="15" fill="#cf8586"/>
+<rect x="306.6" y="327" width="4.8" height="15" fill="#d1898a"/>
+<rect x="311.2" y="327" width="4.8" height="15" fill="#d28d8e"/>
+<rect x="315.8" y="327" width="4.8" height="15" fill="#d39192"/>
+<rect x="320.4" y="327" width="4.8" height="15" fill="#d59596"/>
+<rect x="325.0" y="327" width="4.8" height="15" fill="#d6989a"/>
+<rect x="329.6" y="327" width="4.8" height="15" fill="#d79c9d"/>
+<rect x="334.2" y="327" width="4.8" height="15" fill="#d9a0a1"/>
+<rect x="338.8" y="327" width="4.8" height="15" fill="#daa4a5"/>
+<rect x="343.4" y="327" width="4.8" height="15" fill="#dba8a9"/>
+<rect x="348.0" y="327" width="4.8" height="15" fill="#ddacad"/>
+<rect x="352.6" y="327" width="4.8" height="15" fill="#deb0b1"/>
+<rect x="357.2" y="327" width="4.8" height="15" fill="#e0b4b5"/>
+<rect x="361.8" y="327" width="4.8" height="15" fill="#e1b8b9"/>
+<rect x="366.4" y="327" width="4.8" height="15" fill="#e2bcbd"/>
+<rect x="371.0" y="327" width="4.8" height="15" fill="#e4c0c1"/>
+<rect x="375.6" y="327" width="4.8" height="15" fill="#e5c3c5"/>
+<rect x="380.2" y="327" width="4.8" height="15" fill="#e6c7c9"/>
+<rect x="384.8" y="327" width="4.8" height="15" fill="#e8cbcd"/>
+<rect x="389.4" y="327" width="4.8" height="15" fill="#e9cfd1"/>
+<rect x="394.0" y="327" width="4.8" height="15" fill="#ead3d5"/>
+<rect x="398.6" y="327" width="4.8" height="15" fill="#ecd7d9"/>
+<rect x="403.2" y="327" width="4.8" height="15" fill="#eddbdc"/>
+<rect x="407.8" y="327" width="4.8" height="15" fill="#eedfe0"/>
+<rect x="412.4" y="327" width="4.8" height="15" fill="#f0e3e4"/>
+<rect x="417.0" y="327" width="4.8" height="15" fill="#f1e6e8"/>
+<rect x="421.6" y="327" width="4.8" height="15" fill="#f3eaec"/>
+<rect x="426.2" y="327" width="4.8" height="15" fill="#f4eef0"/>
+<rect x="430.8" y="327" width="4.8" height="15" fill="#f5f2f4"/>
+<rect x="435.4" y="327" width="4.8" height="15" fill="#f7f6f8"/>
+<rect x="440.0" y="327" width="4.8" height="15" fill="#f8fafc"/>
+<rect x="444.6" y="327" width="4.8" height="15" fill="#f3f7f9"/>
+<rect x="449.2" y="327" width="4.8" height="15" fill="#eff5f6"/>
+<rect x="453.8" y="327" width="4.8" height="15" fill="#eaf2f2"/>
+<rect x="458.4" y="327" width="4.8" height="15" fill="#e6f0ef"/>
+<rect x="463.0" y="327" width="4.8" height="15" fill="#e1edec"/>
+<rect x="467.6" y="327" width="4.8" height="15" fill="#ddebe9"/>
+<rect x="472.2" y="327" width="4.8" height="15" fill="#d8e8e6"/>
+<rect x="476.8" y="327" width="4.8" height="15" fill="#d4e6e3"/>
+<rect x="481.4" y="327" width="4.8" height="15" fill="#cfe3df"/>
+<rect x="486.0" y="327" width="4.8" height="15" fill="#cbe0dc"/>
+<rect x="490.6" y="327" width="4.8" height="15" fill="#c6ded9"/>
+<rect x="495.2" y="327" width="4.8" height="15" fill="#c2dbd6"/>
+<rect x="499.8" y="327" width="4.8" height="15" fill="#bdd9d3"/>
+<rect x="504.4" y="327" width="4.8" height="15" fill="#b9d6cf"/>
+<rect x="509.0" y="327" width="4.8" height="15" fill="#b4d4cc"/>
+<rect x="513.6" y="327" width="4.8" height="15" fill="#b0d1c9"/>
+<rect x="518.2" y="327" width="4.8" height="15" fill="#abcec6"/>
+<rect x="522.8" y="327" width="4.8" height="15" fill="#a7ccc3"/>
+<rect x="527.4" y="327" width="4.8" height="15" fill="#a2c9c0"/>
+<rect x="532.0" y="327" width="4.8" height="15" fill="#9ec7bc"/>
+<rect x="536.6" y="327" width="4.8" height="15" fill="#99c4b9"/>
+<rect x="541.2" y="327" width="4.8" height="15" fill="#95c2b6"/>
+<rect x="545.8" y="327" width="4.8" height="15" fill="#90bfb3"/>
+<rect x="550.4" y="327" width="4.8" height="15" fill="#8cbdb0"/>
+<rect x="555.0" y="327" width="4.8" height="15" fill="#87baac"/>
+<rect x="559.6" y="327" width="4.8" height="15" fill="#82b7a9"/>
+<rect x="564.2" y="327" width="4.8" height="15" fill="#7eb5a6"/>
+<rect x="568.8" y="327" width="4.8" height="15" fill="#79b2a3"/>
+<rect x="573.4" y="327" width="4.8" height="15" fill="#75b0a0"/>
+<rect x="578.0" y="327" width="4.8" height="15" fill="#70ad9d"/>
+<rect x="582.6" y="327" width="4.8" height="15" fill="#6cab99"/>
+<rect x="587.2" y="327" width="4.8" height="15" fill="#67a896"/>
+<rect x="591.8" y="327" width="4.8" height="15" fill="#63a693"/>
+<rect x="596.4" y="327" width="4.8" height="15" fill="#5ea390"/>
+<rect x="601.0" y="327" width="4.8" height="15" fill="#5aa08d"/>
+<rect x="605.6" y="327" width="4.8" height="15" fill="#559e8a"/>
+<rect x="610.2" y="327" width="4.8" height="15" fill="#519b86"/>
+<rect x="614.8" y="327" width="4.8" height="15" fill="#4c9983"/>
+<rect x="619.4" y="327" width="4.8" height="15" fill="#489680"/>
+<rect x="624.0" y="327" width="4.8" height="15" fill="#43947d"/>
+<rect x="628.6" y="327" width="4.8" height="15" fill="#3f917a"/>
+<rect x="633.2" y="327" width="4.8" height="15" fill="#3a8e76"/>
+<rect x="637.8" y="327" width="4.8" height="15" fill="#368c73"/>
+<rect x="642.4" y="327" width="4.8" height="15" fill="#318970"/>
+<rect x="647.0" y="327" width="4.8" height="15" fill="#2d876d"/>
+<rect x="651.6" y="327" width="4.8" height="15" fill="#28846a"/>
+<rect x="656.2" y="327" width="4.8" height="15" fill="#248267"/>
+<rect x="660.8" y="327" width="4.8" height="15" fill="#1f7f63"/>
+<rect x="665.4" y="327" width="4.8" height="15" fill="#1b7d60"/>
+<rect x="670.0" y="327" width="4.8" height="15" fill="#167a5d"/>
+<text x="210" y="359" font-size="12">−10.2</text>
+<text x="440" y="359" text-anchor="middle" font-size="12">0</text>
+<text x="674" y="359" text-anchor="end" font-size="12">+10.2</text>
+<text x="22" y="391" font-size="12">Green = higher · Red = lower · Grey = unavailable. Each chart uses its own scale.</text>
+<text x="22" y="410" font-size="12">Exploratory comparison. Logistic accuracy and precision were reconstructed.</text>
+</g></svg>

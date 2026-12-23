@@ -1,0 +1,54 @@
+[
+  {
+    "hospital": "Cleveland",
+    "model": "SVM",
+    "train": 199,
+    "test": 104,
+    "roc_auc": 0.8206845238095238,
+    "recall": 0.7083333333333334,
+    "f1": 0.7311827956989247,
+    "accuracy": 0.7596153846153846,
+    "precision": 0.7555555555555555,
+    "status": "ok",
+    "note": ""
+  },
+  {
+    "hospital": "Hungary",
+    "model": "SVM",
+    "train": 172,
+    "test": 89,
+    "roc_auc": 0.8436147186147186,
+    "recall": 0.6363636363636364,
+    "f1": 0.6774193548387096,
+    "accuracy": 0.7752808988764045,
+    "precision": 0.7241379310344828,
+    "status": "ok",
+    "note": ""
+  },
+  {
+    "hospital": "Switzerland",
+    "model": "SVM",
+    "train": 30,
+    "test": 16,
+    "roc_auc": null,
+    "recall": null,
+    "f1": null,
+    "accuracy": null,
+    "precision": null,
+    "status": "not_trained",
+    "note": "Training split contains only one class."
+  },
+  {
+    "hospital": "VA",
+    "model": "SVM",
+    "train": 85,
+    "test": 45,
+    "roc_auc": 0.7028571428571428,
+    "recall": 1.0,
+    "f1": 0.875,
+    "accuracy": 0.7777777777777778,
+    "precision": 0.7777777777777778,
+    "status": "ok",
+    "note": ""
+  }
+]

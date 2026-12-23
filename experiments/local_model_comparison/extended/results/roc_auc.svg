@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="665">
+<rect width="720" height="665" fill="white"/>
+<text x="18" y="28" font-size="20">ROC_AUC by hospital</text>
+<text x="18" y="48" font-size="12">Scores from 0 to 1. Missing values shown as N/A.</text>
+<text x="18" y="82" font-size="15" font-weight="bold">Cleveland</text>
+<text x="25" y="105" font-size="12">Logistic Regression</text>
+<rect x="265" y="90" width="307.8" height="17" fill="#376aa0"/>
+<text x="577.8" y="104" font-size="12">0.8434</text>
+<text x="25" y="128" font-size="12">XGBoost</text>
+<rect x="265" y="113" width="303.2" height="17" fill="#d47725"/>
+<text x="573.2" y="127" font-size="12">0.8307</text>
+<text x="25" y="151" font-size="12">CatBoost</text>
+<rect x="265" y="136" width="305.3" height="17" fill="#27936d"/>
+<text x="575.3" y="150" font-size="12">0.8363</text>
+<text x="25" y="174" font-size="12">Random Forest</text>
+<rect x="265" y="159" width="308.9" height="17" fill="#8b62b0"/>
+<text x="578.9" y="173" font-size="12">0.8464</text>
+<text x="25" y="197" font-size="12">SVM</text>
+<rect x="265" y="182" width="299.5" height="17" fill="#b04c62"/>
+<text x="569.5" y="196" font-size="12">0.8207</text>
+<text x="18" y="232" font-size="15" font-weight="bold">Hungary</text>
+<text x="25" y="255" font-size="12">Logistic Regression</text>
+<rect x="265" y="240" width="314.2" height="17" fill="#376aa0"/>
+<text x="584.2" y="254" font-size="12">0.8609</text>
+<text x="25" y="278" font-size="12">XGBoost</text>
+<rect x="265" y="263" width="303.0" height="17" fill="#d47725"/>
+<text x="573.0" y="277" font-size="12">0.8301</text>
+<text x="25" y="301" font-size="12">CatBoost</text>
+<rect x="265" y="286" width="297.6" height="17" fill="#27936d"/>
+<text x="567.6" y="300" font-size="12">0.8155</text>
+<text x="25" y="324" font-size="12">Random Forest</text>
+<rect x="265" y="309" width="309.3" height="17" fill="#8b62b0"/>
+<text x="579.3" y="323" font-size="12">0.8474</text>
+<text x="25" y="347" font-size="12">SVM</text>
+<rect x="265" y="332" width="307.9" height="17" fill="#b04c62"/>
+<text x="577.9" y="346" font-size="12">0.8436</text>
+<text x="18" y="382" font-size="15" font-weight="bold">Switzerland</text>
+<text x="25" y="405" font-size="12">Logistic Regression</text>
+<rect x="265" y="390" width="340.7" height="17" fill="#376aa0"/>
+<text x="610.7" y="404" font-size="12">0.9333</text>
+<text x="25" y="428" font-size="12">XGBoost</text>
+<rect x="265" y="413" width="182.5" height="17" fill="#d47725"/>
+<text x="452.5" y="427" font-size="12">0.5000</text>
+<text x="25" y="451" font-size="12">CatBoost</text>
+<text x="265" y="451" font-size="12">N/A</text>
+<text x="25" y="474" font-size="12">Random Forest</text>
+<text x="265" y="474" font-size="12">N/A</text>
+<text x="25" y="497" font-size="12">SVM</text>
+<text x="265" y="497" font-size="12">N/A</text>
+<text x="18" y="532" font-size="15" font-weight="bold">VA</text>
+<text x="25" y="555" font-size="12">Logistic Regression</text>
+<rect x="265" y="540" width="235.7" height="17" fill="#376aa0"/>
+<text x="505.7" y="554" font-size="12">0.6457</text>
+<text x="25" y="578" font-size="12">XGBoost</text>
+<rect x="265" y="563" width="160.6" height="17" fill="#d47725"/>
+<text x="430.6" y="577" font-size="12">0.4400</text>
+<text x="25" y="601" font-size="12">CatBoost</text>
+<rect x="265" y="586" width="168.9" height="17" fill="#27936d"/>
+<text x="438.9" y="600" font-size="12">0.4629</text>
+<text x="25" y="624" font-size="12">Random Forest</text>
+<rect x="265" y="609" width="181.5" height="17" fill="#8b62b0"/>
+<text x="451.5" y="623" font-size="12">0.4971</text>
+<text x="25" y="647" font-size="12">SVM</text>
+<rect x="265" y="632" width="256.5" height="17" fill="#b04c62"/>
+<text x="526.5" y="646" font-size="12">0.7029</text>
+</svg>
